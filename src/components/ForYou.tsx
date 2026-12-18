@@ -72,37 +72,37 @@ export function ForYou({
 
   if (!user) {
     return (
-      <section className="glass-panel space-y-3 p-4 rounded-lg">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-300">For You</h2>
-        <p className="text-sm text-slate-400">Sign in to unlock personalized recommendations</p>
+      <section className="surface-panel space-y-3 p-4 rounded-lg">
+        <h2 className="text-sm font-semibold text-slate-300">For you</h2>
+        <p className="text-sm text-slate-400">Sign in to see recommendations.</p>
       </section>
     )
   }
 
   if (loading) {
     return (
-      <section className="glass-panel space-y-3 p-4 rounded-lg">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-300">For You</h2>
-        <p className="text-sm text-slate-400">Loading recommendations...</p>
+      <section className="surface-panel space-y-3 p-4 rounded-lg">
+        <h2 className="text-sm font-semibold text-slate-300">For you</h2>
+        <p className="text-sm text-slate-400">Loading recommendations…</p>
       </section>
     )
   }
 
   if (!recommendations || recommendedTracks.length === 0) {
     return (
-      <section className="glass-panel space-y-3 p-4 rounded-lg">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-300">For You</h2>
+      <section className="surface-panel space-y-3 p-4 rounded-lg">
+        <h2 className="text-sm font-semibold text-slate-300">For you</h2>
         <p className="text-xs text-slate-400">
-          Listen to more tracks and upvote your favorites to unlock customized mixes!
+          No recommendations yet.
         </p>
       </section>
     )
   }
 
   return (
-    <section className="glass-panel space-y-3 p-4 rounded-lg">
+    <section className="surface-panel space-y-3 p-4 rounded-lg">
       <div>
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-300">
+        <h2 className="text-sm font-semibold text-slate-300">
           {recommendations.name}
         </h2>
         {recommendations.description && (

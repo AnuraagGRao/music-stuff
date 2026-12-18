@@ -40,10 +40,10 @@ export function LyricsView({ lyrics, currentTime, onSeek, size = 'large' }: Lyri
   if (!filteredLyrics || filteredLyrics.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full min-h-48 text-center p-6 gap-2">
-        <Music2 className="size-8 text-slate-600 animate-pulse" />
-        <p className="text-base font-semibold text-white/70">Instrumental Audio</p>
+        <Music2 className="size-8 text-slate-600" />
+        <p className="text-base font-semibold text-white/70">Instrumental track</p>
         <p className="text-xs text-slate-400 max-w-xs">
-          No synchronized vocal lyrics for this track. Enjoy the music!
+          Lyrics aren’t available for this track.
         </p>
       </div>
     )
@@ -72,7 +72,7 @@ export function LyricsView({ lyrics, currentTime, onSeek, size = 'large' }: Lyri
                 size === 'large' ? 'text-lg sm:text-2xl' : 'text-base sm:text-lg'
               } ${
                 isActive
-                  ? 'font-bold text-white drop-shadow-[0_2px_16px_rgba(255,255,255,0.45)]'
+                ? 'font-bold text-white'
                   : 'font-medium text-white/35 group-hover:text-white/80'
               }`}
             >

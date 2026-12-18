@@ -41,12 +41,12 @@ export function QueueDrawer({ isOpen, onClose, onPlayTrack }: QueueDrawerProps) 
     .filter((t): t is NonNullable<typeof t> => Boolean(t))
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm transition-opacity animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/60 transition-opacity animate-in fade-in duration-200">
       {/* Backdrop click to close */}
       <div className="absolute inset-0" onClick={onClose} />
 
       {/* Slide-out Drawer Panel */}
-      <div className="relative w-full max-w-md h-full bg-[#0c0d12] border-l border-white/[0.08] shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-300">
+      <div className="relative w-full max-w-md h-full bg-[#0c0d12] border-l border-white/[0.08] flex flex-col z-10 animate-in slide-in-from-right duration-300">
         {/* Drawer Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] bg-[#0c0d12]">
           <div className="flex items-center gap-2.5">
@@ -82,10 +82,10 @@ export function QueueDrawer({ isOpen, onClose, onPlayTrack }: QueueDrawerProps) 
           {/* ── Now Playing Section ── */}
           {currentTrack && (
             <div className="space-y-2">
-              <span className="text-[0.65rem] font-mono uppercase tracking-[0.18em] text-emerald-400 font-bold block">
-                Now Playing
+              <span className="text-sm font-semibold text-slate-300 block">
+                Now playing
               </span>
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.06] border border-white/[0.1] shadow-lg shadow-black/40">
+              <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.06] border border-white/[0.1]">
                 <div className="relative size-12 rounded-lg overflow-hidden shrink-0 ring-1 ring-white/10">
                   <img
                     src={currentTrack.coverUrl}
@@ -94,7 +94,7 @@ export function QueueDrawer({ isOpen, onClose, onPlayTrack }: QueueDrawerProps) 
                   />
                   {isPlaying && (
                     <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                      <Volume2 className="size-4 text-emerald-400 animate-pulse" />
+                      <Volume2 className="size-4 text-emerald-400" />
                     </div>
                   )}
                 </div>
@@ -112,8 +112,8 @@ export function QueueDrawer({ isOpen, onClose, onPlayTrack }: QueueDrawerProps) 
           {/* ── Next Up Section ── */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[0.65rem] font-mono uppercase tracking-[0.18em] text-slate-400 font-bold">
-                Next In Queue ({upNextTracks.length})
+              <span className="text-sm font-semibold text-slate-300">
+                Up next ({upNextTracks.length})
               </span>
             </div>
 
@@ -170,10 +170,10 @@ export function QueueDrawer({ isOpen, onClose, onPlayTrack }: QueueDrawerProps) 
               </div>
             ) : (
               <div className="p-8 text-center border border-dashed border-white/[0.08] rounded-2xl space-y-2">
-                <Disc3 className="size-8 text-slate-600 mx-auto animate-spin duration-1000" />
+                <Disc3 className="size-8 text-slate-600 mx-auto" />
                 <p className="text-xs font-semibold text-slate-300">Queue is empty</p>
                 <p className="text-[0.7rem] text-slate-500 max-w-xs mx-auto">
-                  Click the ••• menu on any song and choose "Play Next" or "Add to Queue".
+                  Add songs from the track menu.
                 </p>
               </div>
             )}

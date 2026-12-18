@@ -37,7 +37,7 @@ export function TrackRow({
     <div
       className={`group relative flex items-center justify-between gap-3 rounded-xl border p-2.5 sm:px-3 sm:py-2.5 transition-all duration-200 cursor-pointer ${
         isActive
-          ? 'bg-white/[0.12] border-white/20 shadow-md shadow-black/30'
+          ? 'bg-white/[0.12] border-white/20'
           : 'bg-[#121316]/70 hover:bg-[#181a1f] border-white/[0.06] hover:border-white/[0.14]'
       }`}
       onClick={() => onPlay(track.id)}
@@ -45,7 +45,7 @@ export function TrackRow({
       {/* Left: Thumbnail & Title/Artist */}
       <div className="flex items-center gap-3 min-w-0 flex-1">
         {/* Cover Art with Play Overlay */}
-        <div className="relative size-11 sm:size-12 shrink-0 rounded-lg overflow-hidden bg-black/40 border border-white/10 shadow-inner group/art">
+        <div className="relative size-11 sm:size-12 shrink-0 rounded-lg overflow-hidden bg-black/40 border border-white/10 group/art">
           {track.coverUrl ? (
             <img
               src={track.coverUrl}
@@ -65,7 +65,7 @@ export function TrackRow({
 
           {/* Hover / Active Play Button Overlay */}
           <div
-            className={`absolute inset-0 flex items-center justify-center bg-black/50 backdrop-blur-xs transition-opacity ${
+              className={`absolute inset-0 flex items-center justify-center bg-black/50 transition-opacity ${
               isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
             }`}
           >
@@ -134,7 +134,7 @@ export function TrackRow({
         >
           <Heart
             className={`size-4 transition-transform active:scale-125 ${
-              isFavorite ? 'fill-rose-500 text-rose-500 drop-shadow-[0_0_8px_rgba(244,63,94,0.5)]' : ''
+              isFavorite ? 'fill-rose-500 text-rose-500' : ''
             }`}
           />
         </button>

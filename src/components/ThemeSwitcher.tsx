@@ -1,6 +1,7 @@
 import { useTheme } from '../hooks/useTheme'
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
+import { ChevronDown, Palette } from 'lucide-react'
 
 /**
  * Theme Switcher Component
@@ -13,23 +14,7 @@ export function ThemeSwitcher() {
   
   const currentTheme = themes.find(t => t.id === theme)
   
-  const getEmoji = (themeId: string) => {
-    switch (themeId) {
-      case 'obsidian': return '🖤'
-      case 'cyber': return '⚡'
-      case 'arcade': return '🕹️'
-      case 'retro-arcade': return '👾'
-      case 'default': return '🌙'
-      case 'playnite-modern': return '🎮'
-      case 'es-de-wheel': return '🎡'
-      case 'big-picture-grid': return '📺'
-      case 'neon-arcade-amoled': return '✨'
-      default: return '🎵'
-    }
-  }
-
   const handleThemeChange = (themeId: string) => {
-    console.log(`Switching to theme: ${themeId}`)
     setTheme(themeId)
     setIsOpen(false)
   }
@@ -38,12 +23,14 @@ export function ThemeSwitcher() {
     <>
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
-        className="flex items-center gap-2 px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-cyan-400 rounded text-sm font-medium transition-all cursor-pointer border border-gray-700 hover:border-cyan-500"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-label={`Theme: ${currentTheme?.name ?? 'Choose theme'}`}
+        className="flex items-center gap-2 px-3 py-1.5 bg-[#141519] hover:bg-white/10 text-emerald-400 rounded-lg text-sm font-medium transition-colors cursor-pointer border border-white/10"
       >
-        <span>{getEmoji(theme)}</span>
+        <Palette className="size-4" />
         <span className="hidden sm:inline">{currentTheme?.name}</span>
-        <span>▼</span>
+        <ChevronDown className="size-3.5" />
       </button>
 
       {isOpen && createPortal(
@@ -55,9 +42,9 @@ export function ThemeSwitcher() {
           />
           
           {/* Popup Menu */}
-          <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[9999] bg-gray-900 border-2 border-cyan-500 rounded-lg shadow-2xl pointer-events-auto min-w-80 max-w-96 max-h-[90vh] overflow-hidden flex flex-col">
-            <div className="bg-gray-800 px-4 py-3 border-b border-cyan-500/50 flex-shrink-0">
-              <h3 className="text-cyan-400 font-semibold text-center">Select Theme</h3>
+          <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[9999] bg-[#0e0f14] border border-white/10 rounded-xl pointer-events-auto min-w-80 max-w-96 max-h-[90vh] overflow-hidden flex flex-col">
+            <div className="bg-[#141519] px-4 py-3 border-b border-white/10 flex-shrink-0">
+              <h3 className="text-white font-semibold text-center">Choose a theme</h3>
             </div>
             
             <div className="overflow-y-auto flex-1">
@@ -66,13 +53,12 @@ export function ThemeSwitcher() {
                   key={themeOption.id}
                   type="button"
                   onClick={() => handleThemeChange(themeOption.id)}
-                  className={`w-full text-left px-6 py-3 transition-all whitespace-nowrap hover:bg-gray-800 pointer-events-auto ${
+                  className={`w-full text-left px-4 py-3 transition-colors whitespace-nowrap hover:bg-white/[0.06] pointer-events-auto ${
                     theme === themeOption.id
-                      ? 'bg-cyan-500 text-gray-900 font-medium'
-                      : 'text-gray-300'
+                      ? 'bg-emerald-500 text-black font-medium'
+                      : 'text-slate-300'
                   }`}
                 >
-                  <span className="mr-3 text-lg">{getEmoji(themeOption.id)}</span>
                   {themeOption.name}
                 </button>
               ))}

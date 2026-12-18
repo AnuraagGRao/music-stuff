@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import {
   Pause,
   Play,
@@ -9,7 +9,6 @@ import {
   Shuffle,
   Volume2,
   ChevronDown,
-  Sparkles,
 } from 'lucide-react'
 import * as Slider from '@radix-ui/react-slider'
 import { useAudioStore } from '../store/audioStore'
@@ -52,8 +51,6 @@ export function FullPlayer({
     useAudioStore()
 
   const currentTrack = tracks.find((t) => t.id === currentTrackId)
-  const [imageLoaded, setImageLoaded] = useState(false)
-
   const [mobileView, setMobileView] = useState<'art' | 'lyrics'>('art')
 
   // Check if track is instrumental
@@ -75,7 +72,7 @@ export function FullPlayer({
   }
 
   return (
-    <div className="fixed inset-0 bg-gradient-to-b from-[#0c0d12] via-[#07080a] to-black flex flex-col z-50 backdrop-blur-3xl select-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+    <div className="fixed inset-0 bg-[#07080a] flex flex-col z-50 select-none pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
       {/* Header */}
       <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-white/[0.08] shrink-0">
         <button
@@ -112,8 +109,8 @@ export function FullPlayer({
           </div>
         ) : (
           <div className="text-center">
-            <span className="text-[0.65rem] font-mono uppercase tracking-[0.2em] text-slate-400 block">
-              Now Playing
+            <span className="text-xs text-slate-400 block">
+              Now playing
             </span>
             <span className="text-xs font-semibold text-white/90 truncate max-w-xs block">
               {currentTrack.album || 'Aura Player'}
@@ -122,11 +119,6 @@ export function FullPlayer({
         )}
 
         <div className="w-9 text-right">
-          {hasLyrics && (
-            <span className="hidden lg:inline-block text-[0.65rem] font-mono text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-              Lyrics Active
-            </span>
-          )}
         </div>
       </div>
 
@@ -143,24 +135,14 @@ export function FullPlayer({
             {/* Album Art */}
             <div className="relative size-56 sm:size-64 xl:size-72 mb-5 sm:mb-6 flex-shrink-0">
               <div
-                className="w-full h-full rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/10"
-                style={{
-                  background: imageLoaded ? `linear-gradient(135deg, ${accentColor}30, #14151a)` : '#14151a',
-                }}
+                className="w-full h-full rounded-2xl overflow-hidden border border-white/10 bg-[#14151a]"
               >
                 <img
                   src={currentTrack.coverUrl}
                   alt={currentTrack.title}
-                  onLoad={() => setImageLoaded(true)}
                   className="w-full h-full object-cover"
                 />
               </div>
-              {isPlaying && (
-                <div
-                  className="absolute inset-0 rounded-2xl animate-pulse opacity-15 pointer-events-none"
-                  style={{ backgroundColor: accentColor }}
-                />
-              )}
             </div>
 
             {/* Track Info */}
@@ -194,9 +176,8 @@ export function FullPlayer({
           >
             {/* Lyrics View */}
             <div className="flex-1 overflow-y-auto px-4 lg:px-10 py-5 sm:py-6 min-h-0">
-              <div className="flex items-center gap-2 mb-4 text-emerald-400 text-xs font-mono font-bold tracking-widest uppercase">
-                <Sparkles className="size-3.5" />
-                <span>Live Synced Lyrics</span>
+              <div className="mb-4 text-sm font-semibold text-slate-300">
+                Lyrics
               </div>
               <LyricsView
                 lyrics={currentTrack.lyrics || []}
@@ -208,7 +189,7 @@ export function FullPlayer({
           </div>
 
           {/* Unified Bottom Controls Bar (Visible across mobile & desktop) */}
-          <div className="border-t border-white/[0.08] px-4 sm:px-6 py-4 sm:py-5 bg-[#0c0d12]/95 backdrop-blur-xl shrink-0 space-y-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:hidden">
+          <div className="border-t border-white/[0.08] px-4 sm:px-6 py-4 sm:py-5 bg-[#0c0d12] shrink-0 space-y-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:hidden">
             {/* Timeline Seekbar (Mobile Always Visible) */}
             <div className="w-full max-w-md mx-auto px-1 space-y-1">
               <Slider.Root
@@ -255,7 +236,7 @@ export function FullPlayer({
 
               <button
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="size-14 rounded-full flex items-center justify-center text-black bg-white hover:scale-105 active:scale-95 transition shadow-lg shadow-white/20 cursor-pointer"
+                className="size-14 rounded-full flex items-center justify-center text-black bg-white hover:scale-105 active:scale-95 transition cursor-pointer"
                 title={isPlaying ? 'Pause' : 'Play'}
               >
                 {isPlaying ? <Pause size={26} fill="currentColor" /> : <Play size={26} fill="currentColor" className="ml-0.5" />}
@@ -282,7 +263,7 @@ export function FullPlayer({
           </div>
 
           {/* Desktop Right Column Bottom Controls */}
-          <div className="hidden lg:flex border-t border-white/[0.08] px-6 py-5 bg-[#0c0d12]/90 backdrop-blur-xl shrink-0 flex-col space-y-3">
+          <div className="hidden lg:flex border-t border-white/[0.08] px-6 py-5 bg-[#0c0d12] shrink-0 flex-col space-y-3">
             {/* Timeline */}
             <div className="w-full max-w-md mx-auto px-1">
               <Slider.Root
@@ -328,7 +309,7 @@ export function FullPlayer({
 
               <button
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="size-13 rounded-full flex items-center justify-center text-black bg-white hover:scale-105 active:scale-95 transition shadow-lg shadow-white/20 cursor-pointer"
+                className="size-13 rounded-full flex items-center justify-center text-black bg-white hover:scale-105 active:scale-95 transition cursor-pointer"
                 title={isPlaying ? 'Pause' : 'Play'}
               >
                 {isPlaying ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" className="ml-0.5" />}
@@ -378,29 +359,16 @@ export function FullPlayer({
         /* ═══════════ SINGLE-COLUMN HERO VIEW (INSTRUMENTAL) ═══════════ */
         <div className="flex-1 overflow-y-auto flex items-center justify-center p-6">
           <div className="w-full max-w-lg mx-auto flex flex-col items-center justify-center text-center py-4 space-y-6">
-            {/* Centered Large Album Art with Ambient Glow */}
             <div className="relative size-64 sm:size-72 md:size-80 flex-shrink-0 group">
               <div
-                className="w-full h-full rounded-3xl overflow-hidden shadow-2xl ring-1 ring-white/15 transition-transform duration-500 group-hover:scale-102"
-                style={{
-                  background: imageLoaded ? `linear-gradient(135deg, ${accentColor}40, #14151a)` : '#14151a',
-                }}
+                className="w-full h-full rounded-3xl overflow-hidden border border-white/10 bg-[#14151a]"
               >
                 <img
                   src={currentTrack.coverUrl}
                   alt={currentTrack.title}
-                  onLoad={() => setImageLoaded(true)}
                   className="w-full h-full object-cover"
                 />
               </div>
-
-              {/* Ambient Pulsing Glow */}
-              {isPlaying && (
-                <div
-                  className="absolute -inset-2 rounded-3xl blur-2xl opacity-25 animate-pulse -z-10"
-                  style={{ backgroundColor: accentColor || '#f59e0b' }}
-                />
-              )}
             </div>
 
             {/* Track Info & Badge */}
@@ -409,7 +377,7 @@ export function FullPlayer({
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
                   {currentTrack.title}
                 </h1>
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-xs font-mono font-medium text-amber-300 shadow-sm shadow-amber-950/20">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-xs font-medium text-amber-300">
                   Instrumental
                 </span>
               </div>
@@ -476,7 +444,7 @@ export function FullPlayer({
 
               <button
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="size-16 rounded-full flex items-center justify-center text-black bg-white hover:scale-108 active:scale-95 transition shadow-xl shadow-white/20 cursor-pointer"
+                className="size-16 rounded-full flex items-center justify-center text-black bg-white hover:scale-108 active:scale-95 transition cursor-pointer"
                 title={isPlaying ? 'Pause' : 'Play'}
               >
                 {isPlaying ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" className="ml-1" />}

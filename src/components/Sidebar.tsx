@@ -48,16 +48,11 @@ export function Sidebar({
       <div className="overflow-y-auto pr-1">
         {/* Brand Header */}
         <div className="mb-6 flex items-center gap-3 px-2">
-          <div className="size-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
+          <div className="size-9 rounded-xl bg-emerald-500 flex items-center justify-center shrink-0">
             <Disc3 className="size-5 text-black" />
           </div>
           <div>
-            <span className="text-[0.65rem] font-bold tracking-[0.16em] uppercase text-emerald-400 font-mono block">
-              Hi-Fi Audio
-            </span>
-            <h1 className="text-xl font-bold text-white tracking-tight -mt-0.5">
-              Music For All
-            </h1>
+            <h1 className="text-xl font-bold text-white tracking-tight">Music For All</h1>
           </div>
         </div>
 
@@ -107,7 +102,7 @@ export function Sidebar({
             <div className="flex items-center justify-between mb-2.5 px-2">
               <div className="flex items-center gap-1.5">
                 <Music2 className="size-3.5 text-slate-400" />
-                <h2 className="text-[0.7rem] font-semibold tracking-wider uppercase text-slate-400 font-mono">
+                <h2 className="text-sm font-semibold text-slate-300">
                   Playlists
                 </h2>
               </div>
@@ -153,16 +148,16 @@ export function Sidebar({
         {isAuthenticated && (
           <div className="mb-3">
             {userPlan === 'free' ? (
-              <div className="rounded-xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/10 via-emerald-950/20 to-black p-3 space-y-2">
+              <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-white">
                     <Zap className="size-3.5 text-emerald-400" />
                     <span>Free Storage</span>
                   </div>
-                  <span className="text-[0.65rem] font-mono text-slate-400">15MB / 5 Tracks</span>
+                   <span className="text-[0.65rem] text-slate-400">15 MB · 5 tracks</span>
                 </div>
-                <p className="text-[0.7rem] text-slate-400 leading-snug">
-                  Need more space? Unlock 100MB lossless audio & unlimited storage.
+                   <p className="text-[0.7rem] text-slate-400 leading-snug">
+                   The Pro plan allows files up to 100 MB and unlimited tracks.
                 </p>
                 {onUpgradeClick && (
                   <button
@@ -174,7 +169,7 @@ export function Sidebar({
                     className="w-full py-1.5 px-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-bold transition shadow-sm cursor-pointer text-center flex items-center justify-center gap-1"
                   >
                     <Zap className="size-3 fill-black" />
-                    <span>Aura Pro • Coming Soon</span>
+                     <span>Pro plan · Coming soon</span>
                   </button>
                 )}
               </div>
@@ -187,8 +182,8 @@ export function Sidebar({
                   <div>
                     <div className="text-xs font-bold text-white flex items-center gap-1">
                       <span>Aura Pro</span>
-                      <span className="text-[0.6rem] font-mono text-emerald-300 bg-emerald-400/20 px-1 py-0.2 rounded font-bold">
-                        ACTIVE
+                       <span className="text-[0.6rem] text-emerald-300 bg-emerald-400/20 px-1 py-0.2 rounded font-medium">
+                         Active
                       </span>
                     </div>
                     <p className="text-[0.65rem] text-slate-400">Unlimited Cloud Audio</p>
@@ -231,11 +226,11 @@ export function Sidebar({
                     {user.displayName || 'Logged in'}
                   </p>
                   {userPlan === 'pro' && (
-                    <span className="text-[0.6rem] font-bold text-emerald-400 font-mono">⚡PRO</span>
+                     <span className="text-[0.6rem] font-semibold text-emerald-400">Pro</span>
                   )}
                 </div>
-                <p className="text-[0.65rem] text-slate-400 font-mono truncate">
-                  {user.email || 'Cloud sync active'}
+                 <p className="text-[0.65rem] text-slate-400 truncate">
+                   {user.email || 'Signed in'}
                 </p>
               </div>
             </div>
@@ -292,7 +287,7 @@ export function Sidebar({
   return (
     <>
       {/* Desktop Persistent Aside */}
-      <aside className="hidden h-full w-64 shrink-0 rounded-2xl border border-white/[0.08] bg-[#0c0d10]/90 backdrop-blur-xl p-4 lg:flex lg:flex-col justify-between shadow-2xl shadow-black/50">
+      <aside className="hidden h-full w-64 shrink-0 rounded-2xl border border-white/[0.08] bg-[#0c0d10] p-4 lg:flex lg:flex-col justify-between">
         {renderContent(false)}
       </aside>
 
@@ -301,15 +296,13 @@ export function Sidebar({
         <div className="fixed inset-0 z-50 flex lg:hidden">
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-black/75 transition-opacity"
             onClick={onCloseMobile}
           />
           {/* Sliding Panel */}
-          <aside className="relative w-72 max-w-[85vw] h-full bg-[#0c0d12] border-r border-white/10 p-4 flex flex-col justify-between shadow-2xl z-10 overflow-y-auto">
+          <aside className="relative w-72 max-w-[85vw] h-full bg-[#0c0d12] border-r border-white/10 p-4 flex flex-col justify-between z-10 overflow-y-auto">
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/[0.08]">
-              <span className="text-[0.68rem] font-mono font-semibold uppercase tracking-wider text-emerald-400">
-                Menu & Playlists
-              </span>
+              <span className="text-sm font-semibold text-white">Menu</span>
               <button
                 onClick={onCloseMobile}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer"

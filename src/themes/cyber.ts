@@ -2,77 +2,59 @@ import type { Theme } from './types'
 
 export const cyberTheme: Theme = {
   id: 'cyber',
-  name: 'Cyber Luminescence',
-  description: 'ElevenLabs × Superhuman deep-space glassmorphism with electric violet and cyber emerald glows',
+  name: 'Cyber',
+  description: 'Dark surfaces with emerald accents',
   colors: {
-    bgBase: '#08090E',
-    bgSurface: 'rgba(19, 23, 38, 0.75)',
-    accentPrimary: '#8B5CF6',
-    accentSecondary: '#10B981',
+    bgBase: '#0B0C0E',
+    bgSurface: '#141619',
+    accentPrimary: '#10B981',
+    accentSecondary: '#8A8F98',
     textPrimary: '#F8FAFC',
-    textMuted: '#A5B4FC',
-    borderColor: 'rgba(139, 92, 246, 0.35)',
-    shadowColor: 'rgba(139, 92, 246, 0.25)',
+    textMuted: '#A0A5AB',
+    borderColor: '#2C2E31',
+    shadowColor: '#000000',
   },
   spacing: { borderRadius: '16px', density: 'normal' },
   interactive: { hoverOpacity: 0.95, activeScale: 0.98, transitionDuration: '0.2s' },
   cssVariables: {
-    '--theme-bg-base': '#08090E',
-    '--theme-bg-surface': 'rgba(19, 23, 38, 0.75)',
-    '--theme-accent-primary': '#8B5CF6',
-    '--theme-accent-secondary': '#10B981',
+    '--theme-bg-base': '#0B0C0E',
+    '--theme-bg-surface': '#141619',
+    '--theme-accent-primary': '#10B981',
+    '--theme-accent-secondary': '#8A8F98',
     '--theme-text-primary': '#F8FAFC',
-    '--theme-text-muted': '#A5B4FC',
-    '--theme-border': 'rgba(139, 92, 246, 0.35)',
-    '--theme-shadow': 'rgba(139, 92, 246, 0.25)',
+    '--theme-text-muted': '#A0A5AB',
+    '--theme-border': '#2C2E31',
+    '--theme-shadow': '#000000',
     '--theme-border-radius': '16px',
   },
 }
 
 export const cyberCss = `
-html[data-theme="cyber"] { background: #08090E; }
+html[data-theme="cyber"] { background: #0B0C0E; }
 body[data-theme="cyber"], [data-theme="cyber"] {
-  background-color: #08090E !important;
+  background-color: #0B0C0E !important;
   color: #F8FAFC !important;
-  background-image: radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.12) 0%, transparent 70%) !important;
 }
-[data-theme="cyber"] main { background-color: #08090E !important; }
+[data-theme="cyber"] main { background-color: #0B0C0E !important; }
 [data-theme="cyber"] aside {
-  background-color: rgba(14, 17, 28, 0.85) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  border-right: 1px solid rgba(139, 92, 246, 0.25) !important;
+  background-color: #0E1012 !important;
+  border-right: 1px solid #2C2E31 !important;
 }
 [data-theme="cyber"] section {
-  background-color: rgba(19, 23, 38, 0.65) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+  background-color: #141619 !important;
+  border: 1px solid #2C2E31 !important;
   border-radius: 14px !important;
 }
-[data-theme="cyber"] button {
-  background-color: rgba(28, 35, 58, 0.7) !important;
-  color: #F8FAFC !important;
-  border: 1px solid rgba(139, 92, 246, 0.35) !important;
-  border-radius: 10px !important;
-  transition: all 0.2s ease !important;
-}
-[data-theme="cyber"] button:hover {
-  background-color: rgba(45, 55, 90, 0.9) !important;
-  border-color: #8B5CF6 !important;
-  box-shadow: 0 0 15px rgba(139, 92, 246, 0.4) !important;
-}
 [data-theme="cyber"] input, [data-theme="cyber"] textarea {
-  background-color: rgba(14, 17, 28, 0.8) !important;
+  background-color: #0E1012 !important;
   color: #F8FAFC !important;
-  border: 1px solid rgba(139, 92, 246, 0.3) !important;
+  border: 1px solid #2C2E31 !important;
   border-radius: 10px !important;
 }
 [data-theme="cyber"] input:focus, [data-theme="cyber"] textarea:focus {
-  border-color: #8B5CF6 !important;
-  box-shadow: 0 0 12px rgba(139, 92, 246, 0.4) !important;
+  border-color: #10B981 !important;
   outline: none !important;
 }
-[data-theme="cyber"] input::placeholder { color: #A5B4FC !important; }
-[data-theme="cyber"] input[type="range"] { accent-color: #8B5CF6 !important; }
+[data-theme="cyber"] input::placeholder { color: #A0A5AB !important; }
+[data-theme="cyber"] input[type="range"] { accent-color: #10B981 !important; }
 `

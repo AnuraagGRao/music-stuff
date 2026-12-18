@@ -37,7 +37,7 @@ export default function AudioVisualizer({
   isPlaying,
   height = 60,
   barCount = 40,
-  barColor = 'rgba(139, 92, 246, 0.8)',
+  barColor = 'rgba(16, 185, 129, 0.8)',
   className = '',
 }: AudioVisualizerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -98,12 +98,7 @@ export default function AudioVisualizer({
         const x = i * barWidth;
         const y = canvas.height - barHeight;
 
-        // Create gradient for each bar
-        const gradient = ctx.createLinearGradient(0, y, 0, canvas.height);
-        gradient.addColorStop(0, barColor);
-        gradient.addColorStop(1, barColor.replace('0.8', '0.3'));
-
-        ctx.fillStyle = gradient;
+        ctx.fillStyle = barColor;
         ctx.fillRect(x, y, actualBarWidth, barHeight);
       }
     };
@@ -117,7 +112,7 @@ export default function AudioVisualizer({
     };
   }, [analyser, isPlaying, barCount, barColor, height]);
 
-  // Idle animation when not playing
+  // Keep the visualizer still while playback is paused.
   useEffect(() => {
     if (isPlaying || !canvasRef.current) return;
 
@@ -125,38 +120,19 @@ export default function AudioVisualizer({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let frame = 0;
-    const idleAnimation = () => {
-      animationRef.current = requestAnimationFrame(idleAnimation);
-      frame++;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = barColor;
+    ctx.globalAlpha = 0.25;
+    const barWidth = canvas.width / barCount;
+    const spacing = barWidth * 0.2;
+    const barHeight = Math.max(2, canvas.height * 0.06);
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const barWidth = canvas.width / barCount;
-      const spacing = barWidth * 0.2;
-      const actualBarWidth = barWidth - spacing;
-
-      for (let i = 0; i < barCount; i++) {
-        // Create a wave pattern
-        const wave = Math.sin((i / barCount) * Math.PI * 4 + frame * 0.05);
-        const barHeight = ((wave + 1) / 2) * canvas.height * 0.3;
-
-        const x = i * barWidth;
-        const y = canvas.height - barHeight;
-
-        ctx.fillStyle = barColor.replace('0.8', '0.2');
-        ctx.fillRect(x, y, actualBarWidth, barHeight);
-      }
+    for (let i = 0; i < barCount; i++) {
+      ctx.fillRect(i * barWidth, canvas.height - barHeight, barWidth - spacing, barHeight);
     };
 
-    idleAnimation();
-
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-    };
-  }, [isPlaying, barCount, barColor]);
+    ctx.globalAlpha = 1;
+  }, [isPlaying, barCount, barColor, height]);
 
   return (
     <canvas

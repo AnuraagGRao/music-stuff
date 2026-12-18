@@ -85,7 +85,7 @@ export function PlaylistSelector({ track, onAuthRequired }: PlaylistSelectorProp
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-1.5 w-56 rounded-xl border border-white/[0.1] bg-[#0e0f14] p-1.5 shadow-2xl shadow-black/80 backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute right-0 z-50 mt-1.5 w-56 rounded-xl border border-white/[0.1] bg-[#0e0f14] p-1.5 animate-in fade-in zoom-in-95 duration-150">
           {actionNotice ? (
             <div className="p-3 text-center text-xs font-semibold text-emerald-400 flex items-center justify-center gap-1.5">
               <Check className="size-3.5" />
@@ -99,7 +99,7 @@ export function PlaylistSelector({ track, onAuthRequired }: PlaylistSelectorProp
                 className="flex w-full items-center gap-2.5 px-3 py-2 rounded-lg text-left text-xs font-medium text-slate-200 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
                 onClick={handlePlayNext}
               >
-                <CornerDownRight className="size-3.5 text-indigo-400 shrink-0" />
+                <CornerDownRight className="size-3.5 text-emerald-400 shrink-0" />
                 <span>Play Next</span>
               </button>
 
@@ -118,14 +118,14 @@ export function PlaylistSelector({ track, onAuthRequired }: PlaylistSelectorProp
                 onClick={handleCopyLink}
               >
                 <Share2 className="size-3.5 text-amber-400 shrink-0" />
-                <span>{copied ? 'Link Copied!' : 'Copy Share Link'}</span>
+                  <span>{copied ? 'Link copied' : 'Copy share link'}</span>
               </button>
 
               <div className="my-1 border-t border-white/[0.08]" />
 
               {/* Playlists section */}
               <div className="px-3 py-1">
-                <span className="text-[0.62rem] font-mono uppercase tracking-wider text-slate-400 font-bold block">
+                <span className="text-xs font-semibold text-slate-400 block">
                   Add to Playlist
                 </span>
               </div>

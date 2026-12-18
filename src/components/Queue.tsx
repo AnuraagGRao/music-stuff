@@ -12,8 +12,8 @@ export function Queue({ title, ids, tracks }: QueueProps) {
     .filter((track): track is Track => Boolean(track))
 
   return (
-    <section className="glass-panel p-4">
-      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-300">{title}</h2>
+    <section className="surface-panel p-4">
+      <h2 className="mb-3 text-sm font-semibold text-slate-300">{title}</h2>
       <ul className="space-y-2">
         {resolved.length ? (
           resolved.map((track) => (

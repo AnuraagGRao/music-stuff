@@ -107,7 +107,7 @@ export function Player({
   return (
     <>
       {/* ═══════════ DESKTOP PLAYER BAR ═══════════ */}
-      <div className="fixed inset-x-0 bottom-0 z-40 hidden md:flex items-center justify-between gap-4 border-t border-white/[0.08] bg-[#0c0d12]/95 backdrop-blur-2xl px-5 py-3 shadow-2xl">
+      <div className="fixed inset-x-0 bottom-0 z-40 hidden md:flex items-center justify-between gap-4 border-t border-white/[0.08] bg-[#0c0d12] px-5 py-3">
         {/* Left: Track Details */}
         <div className="flex items-center gap-3 w-64 min-w-0">
           <div
@@ -134,8 +134,8 @@ export function Player({
                 {track.title}
               </p>
               {isInstrumental && (
-                <span className="inline-block whitespace-nowrap rounded-full bg-amber-500/15 px-1.5 py-0.2 text-[0.6rem] font-mono font-medium text-amber-300 border border-amber-500/25 shrink-0">
-                  Inst.
+              <span className="inline-block whitespace-nowrap rounded-full bg-amber-500/15 px-1.5 py-0.2 text-[0.6rem] font-medium text-amber-300 border border-amber-500/25 shrink-0">
+                  Instrumental
                 </span>
               )}
             </div>
@@ -175,7 +175,7 @@ export function Player({
 
             <button
               onClick={onTogglePlay}
-              className="size-10 rounded-full flex items-center justify-center text-black bg-white hover:scale-105 active:scale-95 transition shadow-md shadow-white/20 cursor-pointer"
+              className="size-10 rounded-full flex items-center justify-center text-black bg-white hover:scale-105 active:scale-95 transition cursor-pointer"
               title={isPlaying ? 'Pause (Space)' : 'Play (Space)'}
             >
               {isPlaying ? <Pause className="size-5 fill-current" /> : <Play className="size-5 fill-current ml-0.5" />}
@@ -239,15 +239,13 @@ export function Player({
             onClick={onOpenSleepTimer}
             className={`p-1.5 rounded-lg transition-colors cursor-pointer relative ${
               isSleepTimerActive
-                ? 'text-indigo-400 bg-indigo-500/15 border border-indigo-500/30'
+                ? 'text-emerald-400 bg-emerald-500/15 border border-emerald-500/30'
                 : 'text-slate-400 hover:text-white hover:bg-white/[0.06]'
             }`}
             title="Sleep Timer"
+            aria-pressed={isSleepTimerActive}
           >
             <Moon className="size-4" />
-            {isSleepTimerActive && (
-              <span className="absolute -top-1 -right-1 size-2 rounded-full bg-indigo-400 animate-ping" />
-            )}
           </button>
 
           {/* Queue Drawer Button */}
@@ -308,7 +306,7 @@ export function Player({
       {/* ═══════════ MOBILE MINI-PLAYER BAR ═══════════ */}
       <div
         onClick={onExpand}
-        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-center justify-between gap-2.5 rounded-2xl bg-[#0e0f14]/95 border border-white/[0.12] p-2.5 shadow-2xl backdrop-blur-2xl md:hidden cursor-pointer select-none overflow-hidden group active:scale-[0.99] transition-transform"
+        className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex items-center justify-between gap-2.5 rounded-2xl bg-[#0e0f14] border border-white/[0.12] p-2.5 md:hidden cursor-pointer select-none overflow-hidden group active:scale-[0.99] transition-transform"
       >
         {/* Realtime Playback Progress Hairline */}
         <div className="absolute top-0 inset-x-0 h-1 bg-white/[0.08] overflow-hidden">
@@ -326,14 +324,14 @@ export function Player({
           <img
             src={track.coverUrl}
             alt={track.title}
-            className="size-11 rounded-xl object-cover ring-1 ring-white/10 shrink-0 shadow-md"
+            className="size-11 rounded-xl object-cover ring-1 ring-white/10 shrink-0"
           />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
               <p className="truncate text-xs font-semibold text-white tracking-tight">{track.title}</p>
               {isInstrumental && (
-                <span className="inline-block whitespace-nowrap rounded-full bg-amber-500/15 px-1.5 py-0.2 text-[0.58rem] font-mono text-amber-300 border border-amber-500/30 shrink-0">
-                  Inst.
+                <span className="inline-block whitespace-nowrap rounded-full bg-amber-500/15 px-1.5 py-0.2 text-[0.58rem] text-amber-300 border border-amber-500/30 shrink-0">
+                  Instrumental
                 </span>
               )}
             </div>
@@ -375,7 +373,7 @@ export function Player({
           <button
             type="button"
             onClick={onTogglePlay}
-            className="size-9 rounded-full flex items-center justify-center text-black bg-white hover:scale-105 active:scale-95 transition shadow-md shadow-white/20 cursor-pointer"
+            className="size-9 rounded-full flex items-center justify-center text-black bg-white hover:scale-105 active:scale-95 transition cursor-pointer"
             title={isPlaying ? 'Pause' : 'Play'}
             aria-label={isPlaying ? 'Pause track' : 'Play track'}
           >

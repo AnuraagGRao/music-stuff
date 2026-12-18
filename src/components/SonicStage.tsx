@@ -1,21 +1,11 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-interface SonicStageProps {
-  isPlaying: boolean;
-}
-
 /**
- * SonicStage: 3D Spatial Audio Galaxy & WebGL Flight Stage for music.anuraaggrao.com.
- * Responsive to track playback, mouse parallax, and document scroll depth.
+ * A static particle backdrop for the music player.
  */
-export function SonicStage({ isPlaying }: SonicStageProps) {
+export function SonicStage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const isPlayingRef = useRef(isPlaying);
-
-  useEffect(() => {
-    isPlayingRef.current = isPlaying;
-  }, [isPlaying]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -47,24 +37,18 @@ export function SonicStage({ isPlaying }: SonicStageProps) {
     const particleGeo = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
-    const originalRadii = new Float32Array(particleCount);
-    const angles = new Float32Array(particleCount);
 
-    const color1 = new THREE.Color(0xf59e0b); // Kai Amber/Fox
-    const color2 = new THREE.Color(0xec4899); // Kitsune Neon Pink
-    const color3 = new THREE.Color(0x8b5cf6); // Violet
+    const color1 = new THREE.Color(0x10b981);
+    const color2 = new THREE.Color(0x94a3b8);
 
     for (let i = 0; i < particleCount; i++) {
       const phi = i * 0.1375; // golden angle
       const r = Math.sqrt(i) * 0.65 + 1.2;
-      originalRadii[i] = r;
-      angles[i] = phi;
-
       positions[i * 3] = Math.cos(phi) * r;
       positions[i * 3 + 1] = Math.sin(phi) * r;
       positions[i * 3 + 2] = (Math.random() - 0.5) * 8 - (i * 0.08);
 
-      const mixed = color1.clone().lerp(i % 2 === 0 ? color2 : color3, (i / particleCount));
+      const mixed = color1.clone().lerp(color2, i / particleCount);
       colors[i * 3] = mixed.r;
       colors[i * 3 + 1] = mixed.g;
       colors[i * 3 + 2] = mixed.b;
@@ -85,7 +69,7 @@ export function SonicStage({ isPlaying }: SonicStageProps) {
     // 2. Concentric Frequency Rings (Turntable Stator)
     const ringGroup = new THREE.Group();
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xf59e0b,
+      color: 0x10b981,
       wireframe: true,
       transparent: true,
       opacity: 0.2,
@@ -100,77 +84,16 @@ export function SonicStage({ isPlaying }: SonicStageProps) {
     }
     scene.add(ringGroup);
 
-    // Dynamic Camera Tracking & Scroll Lerp
-    let targetZ = 16;
-    let targetY = 0;
-    let mouseX = 0;
-
-    const handleScroll = () => {
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      targetZ = 16 - progress * 26;
-      targetY = -progress * 4;
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    const handlePointerMove = (e: MouseEvent) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-    };
-    window.addEventListener('mousemove', handlePointerMove, { passive: true });
-
-    let animId: number;
-    const clock = new THREE.Clock();
-
-    const animate = () => {
-      animId = requestAnimationFrame(animate);
-      const elapsed = clock.getElapsedTime();
-      const active = isPlayingRef.current;
-
-      // Camera lerp
-      camera.position.z += (targetZ - camera.position.z) * 0.06;
-      camera.position.y += (targetY - camera.position.y) * 0.06;
-      camera.position.x += (mouseX * 1.4 - camera.position.x) * 0.05;
-      camera.lookAt(0, camera.position.y - 0.2, camera.position.z - 15);
-
-      // Rotate galaxy
-      const spinSpeed = active ? 0.35 : 0.12;
-      galaxy.rotation.z = elapsed * spinSpeed;
-
-      // Pulse particle radius with audio rhythm simulation
-      const posAttr = particleGeo.attributes.position as THREE.BufferAttribute;
-      const posArr = posAttr.array as Float32Array;
-      const pulse = active
-        ? 1 + Math.sin(elapsed * 6) * 0.12 + Math.cos(elapsed * 12) * 0.06
-        : 1 + Math.sin(elapsed * 1.5) * 0.03;
-
-      for (let i = 0; i < particleCount; i++) {
-        const phi = angles[i] + elapsed * (active ? 0.08 : 0.02);
-        const r = originalRadii[i] * pulse;
-        posArr[i * 3] = Math.cos(phi) * r;
-        posArr[i * 3 + 1] = Math.sin(phi) * r;
-      }
-      posAttr.needsUpdate = true;
-
-      // Turntable ring counter-spin
-      ringGroup.rotation.z = -elapsed * 0.15;
-
-      renderer.render(scene, camera);
-    };
-
-    animate();
-
     const handleResize = () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight, false);
+      renderer.render(scene, camera);
     };
     window.addEventListener('resize', handleResize);
+    renderer.render(scene, camera);
 
     return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('mousemove', handlePointerMove);
       window.removeEventListener('resize', handleResize);
       renderer.dispose();
       particleGeo.dispose();
@@ -182,7 +105,7 @@ export function SonicStage({ isPlaying }: SonicStageProps) {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-60"
+      className="fixed inset-0 pointer-events-none z-0 opacity-30"
       aria-hidden="true"
     />
   );

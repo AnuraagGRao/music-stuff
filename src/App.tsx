@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
-import { Search, X, AlertTriangle, Disc3, Heart, Cloud, LogIn, LogOut, Command, Zap, Menu } from 'lucide-react'
+import { Search, X, AlertTriangle, Disc3, Heart, Cloud, LogIn, LogOut, Command, Menu } from 'lucide-react'
 import { LyricsView } from './components/LyricsView'
 import { Player } from './components/Player'
 import { FullPlayer } from './components/FullPlayer'
@@ -64,6 +64,21 @@ function App() {
     clearError: clearAuthError,
     userTracks,
   } = useFirebaseMusic()
+  const authErrorDetails = authError?.toLowerCase() ?? ''
+  const isTrackLoadError = authErrorDetails.includes('personal tracks')
+  const isUploadError = !isTrackLoadError && /upload|storage|quota|limit/.test(authErrorDetails)
+  const authErrorTitle = isTrackLoadError
+    ? 'Couldn’t load your uploads'
+    : isUploadError
+      ? 'Upload problem'
+      : 'Sign-in problem'
+  const authErrorMessage = isTrackLoadError
+    ? 'Check your connection and try again.'
+    : isUploadError
+      ? 'Couldn’t upload that file. Check its size and try again.'
+      : authErrorDetails.includes('popup')
+        ? 'Your browser blocked the sign-in window. Allow pop-ups and try again.'
+        : 'Couldn’t sign you in. Please try again.'
 
   const [search, setSearch] = useState('')
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all')
@@ -204,7 +219,7 @@ function App() {
         <div className="min-h-screen bg-[#07080a] text-[#ECEDEE] flex items-center justify-center p-6">
           <div className="flex flex-col items-center gap-3">
             <div className="size-9 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin" />
-            <span className="text-xs font-mono tracking-widest uppercase text-slate-400">Loading Audio Stream...</span>
+            <span className="text-sm text-slate-400">Loading your library…</span>
           </div>
         </div>
       )
@@ -216,7 +231,7 @@ function App() {
         data-theme={theme}
       >
         {/* 3D WebGL Spatial Audio Stage */}
-        <SonicStage isPlaying={isPlaying} />
+        <SonicStage />
 
         {/* Kai the Kitsune DJ Companion Beacon */}
         <KaiBeacon isPlaying={isPlaying} />
@@ -244,7 +259,7 @@ function App() {
 
           <main className="flex-1 space-y-4 min-w-0">
             {/* Header: Search + Nav Actions + Auth Pill */}
-            <header className="rounded-2xl border border-white/[0.08] bg-[#0c0d10]/90 backdrop-blur-xl p-3 sm:p-4 flex flex-col gap-2.5 sm:gap-3 sm:flex-row sm:items-center sm:justify-between shadow-xl shadow-black/40 z-40">
+            <header className="rounded-2xl border border-white/[0.08] bg-[#0c0d10] p-3 sm:p-4 flex flex-col gap-2.5 sm:gap-3 sm:flex-row sm:items-center sm:justify-between z-40">
               {/* Search input with pill styling + Mobile Menu Trigger */}
               <div className="flex items-center gap-2 flex-1 w-full">
                 <button
@@ -283,7 +298,7 @@ function App() {
                 <ThemeSwitcher />
                 <a
                   href="https://anuraaggrao.com/"
-                  className="hidden sm:inline-flex text-[0.72rem] font-mono uppercase tracking-wider text-slate-400 hover:text-white px-3 py-1.5 rounded-full border border-white/10 bg-[#141519] hover:bg-white/10 transition-colors"
+                  className="hidden sm:inline-flex text-xs text-slate-400 hover:text-white px-3 py-1.5 rounded-full border border-white/10 bg-[#141519] hover:bg-white/10 transition-colors"
                   title="Back to portfolio"
                 >
                   Portfolio
@@ -292,25 +307,23 @@ function App() {
                 <button
                   type="button"
                   onClick={() => setShortcutsOpen(true)}
-                  className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] text-xs font-mono font-medium text-slate-400 hover:text-white transition cursor-pointer"
+                  className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] text-xs font-medium text-slate-400 hover:text-white transition cursor-pointer"
                   title="Keyboard Shortcuts (?)"
                 >
                   <Command className="size-3.5" />
                   <span className="hidden md:inline">Shortcuts</span>
                 </button>
 
-                {/* Storage Plan Pill */}
                 <button
                   type="button"
                   onClick={() => setUpgradeOpen(true)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium transition cursor-pointer ${userPlan === 'pro'
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 shadow-sm shadow-emerald-500/20 font-semibold'
+                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 font-semibold'
                       : 'bg-white/[0.04] border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10'
                     }`}
-                  title="Aura Cloud Subscription & Storage Quota"
+                  title="View storage plans"
                 >
-                  <Zap className="size-3.5 text-emerald-400 fill-emerald-400" />
-                  <span>{userPlan === 'pro' ? 'Aura Pro' : 'Storage / Upgrade'}</span>
+                  <span>{userPlan === 'pro' ? 'Pro storage' : 'Storage plans'}</span>
                 </button>
 
                 {isAuthenticated && user ? (
@@ -377,16 +390,14 @@ function App() {
 
             {/* Auth Diagnostic Error Banner */}
             {authError && (
-              <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200 flex items-start justify-between gap-3 shadow-lg shadow-rose-950/20">
+              <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5 text-xs text-rose-200 flex items-start justify-between gap-3">
                 <div className="flex items-start gap-2.5">
                   <AlertTriangle className="size-4 text-rose-400 shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold text-rose-300">
-                      {authError.toLowerCase().includes('storage') || authError.toLowerCase().includes('upload')
-                        ? 'Storage & Upload Notice'
-                        : 'Authentication Notice'}
+                      {authErrorTitle}
                     </p>
-                    <p className="text-rose-200/90 mt-0.5 leading-relaxed">{authError}</p>
+                    <p className="text-rose-200/90 mt-0.5 leading-relaxed">{authErrorMessage}</p>
                   </div>
                 </div>
                 <button
@@ -402,14 +413,11 @@ function App() {
             {/* Main Library & Queue Layout */}
             <section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_310px]">
               {/* Tracklist Card */}
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d10]/90 backdrop-blur-xl p-4 sm:p-5 space-y-4 shadow-xl shadow-black/40">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d10] p-4 sm:p-5 space-y-4">
                 {/* Header & Filter Category Pills */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-white/[0.06]">
                   <div>
-                    <span className="text-[0.65rem] font-bold tracking-[0.16em] uppercase text-emerald-400 font-mono block">
-                      Catalog
-                    </span>
-                    <h2 className="text-xl font-bold text-white tracking-tight mt-0.5">
+                    <h2 className="text-xl font-bold text-white tracking-tight">
                       Music Library
                     </h2>
                   </div>
@@ -421,8 +429,8 @@ function App() {
                         setActiveFilter('all')
                         setActiveNav('library')
                       }}
-                      className={`px-3 py-1.5 rounded-full text-xs font-mono font-medium transition cursor-pointer ${activeFilter === 'all'
-                          ? 'bg-emerald-500 text-black font-bold shadow-sm shadow-emerald-500/20'
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${activeFilter === 'all'
+                          ? 'bg-emerald-500 text-black font-bold'
                           : 'bg-white/[0.06] text-slate-400 hover:text-white hover:bg-white/10 border border-white/[0.08]'
                         }`}
                     >
@@ -433,21 +441,21 @@ function App() {
                         setActiveFilter('favorites')
                         setActiveNav('favorites')
                       }}
-                      className={`px-3 py-1.5 rounded-full text-xs font-mono font-medium transition cursor-pointer flex items-center gap-1 ${activeFilter === 'favorites'
-                          ? 'bg-rose-500 text-white font-bold shadow-sm shadow-rose-500/20'
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer flex items-center gap-1 ${activeFilter === 'favorites'
+                          ? 'bg-rose-500 text-white font-bold'
                           : 'bg-white/[0.06] text-slate-400 hover:text-white hover:bg-white/10 border border-white/[0.08]'
                         }`}
                     >
                       <Heart className="size-3 fill-current" />
-                      <span>Favs ({favorites.length})</span>
+                      <span>Favorites ({favorites.length})</span>
                     </button>
                     <button
                       onClick={() => {
                         setActiveFilter('uploads')
                         setActiveNav('uploads')
                       }}
-                      className={`px-3 py-1.5 rounded-full text-xs font-mono font-medium transition cursor-pointer flex items-center gap-1 ${activeFilter === 'uploads'
-                          ? 'bg-indigo-500 text-white font-bold shadow-sm shadow-indigo-500/20'
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer flex items-center gap-1 ${activeFilter === 'uploads'
+                          ? 'bg-emerald-500 text-black font-bold'
                           : 'bg-white/[0.06] text-slate-400 hover:text-white hover:bg-white/10 border border-white/[0.08]'
                         }`}
                     >
@@ -456,8 +464,8 @@ function App() {
                     </button>
                     <button
                       onClick={() => setActiveFilter(activeFilter === 'instrumental' ? 'all' : 'instrumental')}
-                      className={`px-3 py-1.5 rounded-full text-xs font-mono font-medium transition cursor-pointer ${activeFilter === 'instrumental'
-                          ? 'bg-amber-500 text-black font-bold shadow-sm shadow-amber-500/20'
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${activeFilter === 'instrumental'
+                          ? 'bg-amber-500 text-black font-bold'
                           : 'bg-white/[0.06] text-slate-400 hover:text-white hover:bg-white/10 border border-white/[0.08]'
                         }`}
                     >
@@ -483,7 +491,7 @@ function App() {
                     ))
                   ) : (
                     <div className="p-8 text-center space-y-2">
-                      <Disc3 className="size-8 text-slate-600 mx-auto animate-pulse" />
+                      <Disc3 className="size-8 text-slate-600 mx-auto" />
                       <p className="text-sm font-medium text-slate-300">No tracks found</p>
                       <p className="text-xs text-slate-500">
                         {search ? `No tracks match "${search}"` : 'Your current filter has no tracks.'}
@@ -518,14 +526,14 @@ function App() {
                   onUpgradeClick={() => setUpgradeOpen(true)}
                 />
               ) : (
-                <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d10]/90 backdrop-blur-xl p-6 flex flex-col items-center justify-center text-center gap-3">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d10] p-6 flex flex-col items-center justify-center text-center gap-3">
                   <div className="size-12 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-slate-400">
                     <Cloud className="size-6 text-emerald-400" />
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-white">Cloud Music Storage</h3>
                     <p className="text-xs text-slate-400 mt-1 max-w-xs">
-                      Sign in with Google to upload and sync your personal audio. Users are solely responsible for holding lawful rights to uploaded media under DMCA Safe Harbor.
+                      Sign in to upload and access your audio across devices. Only upload files you have the right to store.
                     </p>
                   </div>
                   <button
@@ -540,12 +548,9 @@ function App() {
               )}
 
               {/* Live Lyrics Panel */}
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d10]/90 backdrop-blur-xl h-72 overflow-y-auto p-4 sm:p-5 shadow-xl shadow-black/40">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0c0d10] h-72 overflow-y-auto p-4 sm:p-5">
                 <div className="mb-3">
-                  <span className="text-[0.65rem] font-bold tracking-[0.16em] uppercase text-emerald-400 font-mono block">
-                    02 · Realtime
-                  </span>
-                  <h2 className="text-lg font-bold text-white tracking-tight -mt-0.5">
+                  <h2 className="text-lg font-bold text-white tracking-tight">
                     Live Lyrics
                   </h2>
                 </div>
@@ -630,9 +635,8 @@ function App() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-black text-rose-400 p-4">
         <div className="text-center">
-          <h1 className="text-2xl font-bold mb-4">Error Loading App</h1>
-          <p className="mb-2">{error instanceof Error ? error.message : String(error)}</p>
-          <p className="text-xs text-slate-400">Check browser console for details</p>
+          <h1 className="text-2xl font-bold mb-4">Music player unavailable</h1>
+          <p className="mb-2">Something went wrong while loading. Refresh the page to try again.</p>
         </div>
       </div>
     )

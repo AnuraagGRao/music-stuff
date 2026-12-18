@@ -38,11 +38,10 @@ export function CreatePlaylistModal({ open, onOpenChange }: CreatePlaylistModalP
         setIsPublic(false)
         onOpenChange(false)
       } else {
-        setError('Failed to create playlist')
+        setError('Couldn’t create playlist. Please try again.')
       }
-    } catch (err) {
-      const errorMsg = err instanceof Error ? err.message : 'Unknown error'
-      setError(errorMsg)
+    } catch {
+      setError('Couldn’t create playlist. Please try again.')
     } finally {
       setLoading(false)
     }
@@ -52,11 +51,11 @@ export function CreatePlaylistModal({ open, onOpenChange }: CreatePlaylistModalP
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/60" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border border-white/10 bg-slate-900 p-6 text-white shadow-xl">
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border border-white/10 bg-slate-900 p-6 text-white">
           <div className="flex items-center justify-between mb-4">
             <Dialog.Title className="text-lg font-semibold">Create Playlist</Dialog.Title>
             <Dialog.Close asChild>
-              <button type="button" className="rounded-md p-1 hover:bg-white/10">
+              <button type="button" className="rounded-md p-1 hover:bg-white/10" aria-label="Close dialog">
                 <X className="size-4" />
               </button>
             </Dialog.Close>
@@ -64,24 +63,26 @@ export function CreatePlaylistModal({ open, onOpenChange }: CreatePlaylistModalP
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-1">Playlist Name</label>
+              <label htmlFor="playlist-name" className="block text-sm font-medium mb-1">Playlist name</label>
               <input
+                id="playlist-name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="My Awesome Mix"
-                className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:ring-2 focus:ring-indigo-400"
+                placeholder="Playlist name"
+                className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:ring-2 focus:ring-emerald-400"
                 disabled={loading}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium mb-1">Description (Optional)</label>
+              <label htmlFor="playlist-description" className="block text-sm font-medium mb-1">Description (optional)</label>
               <textarea
+                id="playlist-description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Add a description..."
-                className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:ring-2 focus:ring-indigo-400 resize-none"
+                className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:ring-2 focus:ring-emerald-400 resize-none"
                 rows={3}
                 disabled={loading}
               />
@@ -116,7 +117,7 @@ export function CreatePlaylistModal({ open, onOpenChange }: CreatePlaylistModalP
               <button
                 type="button"
                 onClick={handleCreate}
-                className="flex-1 rounded-lg bg-indigo-500 px-4 py-2 text-sm font-medium hover:bg-indigo-400 disabled:opacity-50"
+                className="flex-1 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-black hover:bg-emerald-400 disabled:opacity-50"
                 disabled={loading}
               >
                 {loading ? 'Creating...' : 'Create'}

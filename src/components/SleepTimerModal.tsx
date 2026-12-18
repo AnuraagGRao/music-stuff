@@ -43,14 +43,14 @@ export function SleepTimerModal({ isOpen, onClose }: SleepTimerModalProps) {
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-in fade-in duration-150">
       <div className="absolute inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-sm rounded-2xl bg-[#0e0f14] border border-white/[0.1] p-5 shadow-2xl z-10 space-y-4">
+      <div className="relative w-full max-w-sm rounded-2xl bg-[#0e0f14] border border-white/[0.1] p-5 z-10 space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
           <div className="flex items-center gap-2.5">
-            <div className="size-8 rounded-lg bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-400">
+            <div className="size-8 rounded-lg bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
               <Moon className="size-4" />
             </div>
             <div>
@@ -68,11 +68,11 @@ export function SleepTimerModal({ isOpen, onClose }: SleepTimerModalProps) {
 
         {/* Active Timer Pill if set */}
         {(sleepTimerExpiresAt || isSleepTimerEndOfTrack) && (
-          <div className="flex items-center justify-between p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs">
-            <div className="flex items-center gap-2">
-              <Clock className="size-3.5 animate-pulse" />
-              <span>
-                {isSleepTimerEndOfTrack ? 'Stopping at end of current track' : `Active: ${timeLeft || 'Less than a minute'}`}
+            <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs">
+              <div className="flex items-center gap-2">
+                <Clock className="size-3.5" />
+                <span>
+                  {isSleepTimerEndOfTrack ? 'Stops at the end of this track' : `Timer: ${timeLeft || 'Less than a minute'}`}
               </span>
             </div>
             <button
@@ -101,7 +101,7 @@ export function SleepTimerModal({ isOpen, onClose }: SleepTimerModalProps) {
                 }}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition cursor-pointer ${
                   isSelected
-                    ? 'bg-indigo-500 text-white font-bold shadow-md shadow-indigo-500/20'
+                    ? 'bg-emerald-500 text-black font-bold'
                     : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
                 }`}
               >
