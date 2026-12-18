@@ -159,7 +159,7 @@ describe('CreatePlaylistModal Component', () => {
   it('should have name input field', () => {
     render(<CreatePlaylistModal open={true} onOpenChange={vi.fn()} />)
 
-    const input = screen.getByPlaceholderText('My Awesome Mix')
+    const input = screen.getByPlaceholderText('Playlist name')
     expect(input).toBeInTheDocument()
   })
 
@@ -201,7 +201,7 @@ describe('CreatePlaylistModal Component', () => {
 
     render(<CreatePlaylistModal open={true} onOpenChange={vi.fn()} />)
 
-    const input = screen.getByPlaceholderText('My Awesome Mix')
+    const input = screen.getByPlaceholderText('Playlist name')
     await user.type(input, 'My Test Playlist')
 
     expect(input).toHaveValue('My Test Playlist')
@@ -246,7 +246,7 @@ describe('CreatePlaylistModal Component', () => {
     // This would require a loading state in the mock
     render(<CreatePlaylistModal open={true} onOpenChange={vi.fn()} />)
 
-    const input = screen.getByPlaceholderText('My Awesome Mix')
+    const input = screen.getByPlaceholderText('Playlist name')
     expect(input).not.toBeDisabled()
   })
 })

@@ -67,7 +67,7 @@ describe('Subscription Model & Plan Limits', () => {
         />
       )
 
-      expect(screen.getByText(/Free: 15MB limit/i)).toBeInTheDocument()
+      expect(screen.getByText(/Free plan.*15 MB per file/i)).toBeInTheDocument()
       expect(screen.getByText('2')).toBeInTheDocument()
       expect(screen.getByText(/\/ 5 tracks used/i)).toBeInTheDocument()
     })
@@ -97,12 +97,12 @@ describe('Subscription Model & Plan Limits', () => {
       fireEvent.change(fileInput, { target: { files: [oversizedFile] } })
 
       await waitFor(() => {
-        expect(screen.getByText(/Free tier limit is 15 MB/i)).toBeInTheDocument()
+        expect(screen.getByText(/free plan limit is 15 MB/i)).toBeInTheDocument()
       })
       expect(onUpload).not.toHaveBeenCalled()
 
       // Test upgrade button click
-      const upgradeBtns = screen.getAllByRole('button', { name: /aura pro/i })
+      const upgradeBtns = screen.getAllByRole('button', { name: /pro plan/i })
       expect(upgradeBtns.length).toBeGreaterThanOrEqual(1)
       fireEvent.click(upgradeBtns[0])
       expect(onUpgradeClick).toHaveBeenCalled()
@@ -123,7 +123,8 @@ describe('Subscription Model & Plan Limits', () => {
         />
       )
 
-      expect(screen.getByText(/Storage limit reached \(5\/5 tracks\)/i)).toBeInTheDocument()
+      expect(screen.getByText('Track limit reached')).toBeInTheDocument()
+      expect(screen.getByText(/Your free plan includes 5 tracks/i)).toBeInTheDocument()
     })
 
     it('should allow up to 100MB files when user is on Pro tier', async () => {
@@ -139,7 +140,7 @@ describe('Subscription Model & Plan Limits', () => {
         />
       )
 
-      expect(screen.getByText(/AURA PRO • 100MB UNLIMITED/i)).toBeInTheDocument()
+      expect(screen.getByText(/Pro plan.*100 MB per file.*Unlimited storage/i)).toBeInTheDocument()
 
       const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement
       // Create a 50MB file (which would fail free tier, but should succeed on Pro)
@@ -163,9 +164,8 @@ describe('Subscription Model & Plan Limits', () => {
         />
       )
 
-      expect(screen.getByText(/Content Rights & Copyright Notice/i)).toBeInTheDocument()
-      expect(screen.getByText(/DMCA Safe Harbor § 512/i)).toBeInTheDocument()
-      expect(screen.getByText(/Users are solely and personally responsible for the audio files they upload/i)).toBeInTheDocument()
+      expect(screen.getByText(/Only upload audio you have the right to store/i)).toBeInTheDocument()
+      expect(screen.getByText(/Copyright reports/i)).toBeInTheDocument()
       expect(screen.getByText(/legal@musicforall.app/i)).toBeInTheDocument()
     })
   })
@@ -174,12 +174,11 @@ describe('Subscription Model & Plan Limits', () => {
     it('should render modal with plan pricing, comparison, and legal disclaimer', () => {
       render(<UpgradeModal isOpen={true} onClose={vi.fn()} />)
 
-      expect(screen.getByText(/Expand Your Studio Storage/i)).toBeInTheDocument()
+      expect(screen.getByText(/Choose a storage plan/i)).toBeInTheDocument()
       expect(screen.getAllByText(/Free Starter/i).length).toBeGreaterThanOrEqual(1)
       expect(screen.getAllByText(/Aura Pro/i).length).toBeGreaterThanOrEqual(1)
-      expect(screen.getByText(/Plan Specification Comparison/i)).toBeInTheDocument()
-      expect(screen.getByText(/Content & Copyright Disclaimer/i)).toBeInTheDocument()
-      expect(screen.getByText(/Subscribers hold sole legal responsibility for all uploaded tracks/i)).toBeInTheDocument()
+      expect(screen.getByText(/\$0/i)).toBeInTheDocument()
+      expect(screen.getByText(/Only upload audio you have the right to store/i)).toBeInTheDocument()
     })
 
     it('should switch between monthly and annual billing', () => {
@@ -200,19 +199,17 @@ describe('Subscription Model & Plan Limits', () => {
       useAudioStore.setState({ userPlan: 'free' })
       render(<UpgradeModal isOpen={true} onClose={vi.fn()} />)
 
-      const comingSoonBtn = screen.getByRole('button', { name: /aura pro • coming soon/i })
-      expect(comingSoonBtn).toBeInTheDocument()
-      fireEvent.click(comingSoonBtn)
-
+      expect(screen.getAllByText(/Coming soon/i).length).toBeGreaterThanOrEqual(1)
+      expect(screen.getByText(/Pro plan.*Coming soon/i)).toBeInTheDocument()
       expect(useAudioStore.getState().userPlan).toBe('free')
-      expect(screen.getByText(/public subscriptions are coming soon/i)).toBeInTheDocument()
+      expect(screen.getByText(/The Pro plan is not available yet/i)).toBeInTheDocument()
     })
 
     it('should display active VIP membership for Pro users', () => {
       useAudioStore.setState({ userPlan: 'pro' })
       render(<UpgradeModal isOpen={true} onClose={vi.fn()} />)
 
-      expect(screen.getByText(/Active Aura Pro Member/i)).toBeInTheDocument()
+      expect(screen.getByText(/Current plan: Pro/i)).toBeInTheDocument()
     })
 
     it('should call onClose when close button is clicked', () => {
